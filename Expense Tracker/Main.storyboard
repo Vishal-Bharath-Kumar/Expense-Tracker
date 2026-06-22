@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NavMainCtl">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="scn-nv-001">
+            <objects>
+                <navigationController storyboardIdentifier="MainNavController" id="NavMainCtl" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar-nv-001">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="ExpListVC" kind="relationship" relationship="rootViewController" id="seg-nv-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-nv-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-674" y="0.0"/>
+        </scene>
+        <!--Expenses-->
+        <scene sceneID="scn-el-001">
+            <objects>
+                <viewController storyboardIdentifier="ExpenseListViewController" id="ExpListVC" customClass="ExpenseListViewController" customModule="Expense_Tracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="viw-el-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="viw-el-sum">
+                                <rect key="frame" x="16" y="180" width="361" height="130"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total Expenses" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-sub">
+                                        <rect key="frame" x="130.66666666666666" y="24" width="99.666666666666657" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$0.00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-tot">
+                                        <rect key="frame" x="134.33333333333334" y="49" width="92.333333333333343" height="38"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemPurpleColor"/>
+                                <constraints>
+                                    <constraint firstItem="lbl-el-sub" firstAttribute="centerX" secondItem="viw-el-sum" secondAttribute="centerX" id="c-el-001"/>
+                                    <constraint firstItem="lbl-el-sub" firstAttribute="top" secondItem="viw-el-sum" secondAttribute="top" constant="24" id="c-el-002"/>
+                                    <constraint firstItem="lbl-el-tot" firstAttribute="centerX" secondItem="viw-el-sum" secondAttribute="centerX" id="c-el-003"/>
+                                    <constraint firstItem="lbl-el-tot" firstAttribute="top" secondItem="lbl-el-sub" secondAttribute="bottom" constant="8" id="c-el-004"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="All Expenses" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-sec">
+                                <rect key="frame" x="16" y="326" width="101" height="20"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="88" estimatedRowHeight="-1" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-el-001">
+                                <rect key="frame" x="0.0" y="354" width="393" height="430"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="ExpenseTableViewCell" rowHeight="88" id="cel-el-001" customClass="ExpenseTableViewCell" customModule="Expense_Tracker" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="88"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" id="cvw-el-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="88"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="viw-el-crd">
+                                                    <rect key="frame" x="16" y="6" width="361" height="76"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="img-el-icn">
+                                                            <rect key="frame" x="16" y="16" width="44" height="44"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="44" id="c-el-010"/>
+                                                                <constraint firstAttribute="height" constant="44" id="c-el-011"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-ttl">
+                                                            <rect key="frame" x="72" y="20" width="33.333333333333343" height="19"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-cat">
+                                                            <rect key="frame" x="72" y="43" width="55.666666666666657" height="16"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$0.00" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-amt">
+                                                            <rect key="frame" x="298.66666666666669" y="20" width="46.333333333333314" height="19"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-el-dat">
+                                                            <rect key="frame" x="316.33333333333331" y="43" width="28.666666666666686" height="16"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstItem="img-el-icn" firstAttribute="leading" secondItem="viw-el-crd" secondAttribute="leading" constant="16" id="c-el-012"/>
+                                                        <constraint firstItem="img-el-icn" firstAttribute="centerY" secondItem="viw-el-crd" secondAttribute="centerY" id="c-el-013"/>
+                                                        <constraint firstItem="lbl-el-ttl" firstAttribute="leading" secondItem="img-el-icn" secondAttribute="trailing" constant="12" id="c-el-014"/>
+                                                        <constraint firstItem="lbl-el-ttl" firstAttribute="top" secondItem="viw-el-crd" secondAttribute="top" constant="20" id="c-el-015"/>
+                                                        <constraint firstItem="lbl-el-cat" firstAttribute="leading" secondItem="img-el-icn" secondAttribute="trailing" constant="12" id="c-el-016"/>
+                                                        <constraint firstItem="lbl-el-cat" firstAttribute="top" secondItem="lbl-el-ttl" secondAttribute="bottom" constant="4" id="c-el-017"/>
+                                                        <constraint firstAttribute="trailing" secondItem="lbl-el-amt" secondAttribute="trailing" constant="16" id="c-el-018"/>
+                                                        <constraint firstItem="lbl-el-amt" firstAttribute="top" secondItem="viw-el-crd" secondAttribute="top" constant="20" id="c-el-019"/>
+                                                        <constraint firstAttribute="trailing" secondItem="lbl-el-dat" secondAttribute="trailing" constant="16" id="c-el-020"/>
+                                                        <constraint firstItem="lbl-el-dat" firstAttribute="top" secondItem="lbl-el-amt" secondAttribute="bottom" constant="4" id="c-el-021"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="viw-el-crd" firstAttribute="top" secondItem="cvw-el-001" secondAttribute="top" constant="6" id="c-el-022"/>
+                                                <constraint firstAttribute="bottom" secondItem="viw-el-crd" secondAttribute="bottom" constant="6" id="c-el-023"/>
+                                                <constraint firstItem="viw-el-crd" firstAttribute="leading" secondItem="cvw-el-001" secondAttribute="leading" constant="16" id="c-el-024"/>
+                                                <constraint firstAttribute="trailing" secondItem="viw-el-crd" secondAttribute="trailing" constant="16" id="c-el-025"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="amountLabel" destination="lbl-el-amt" id="o-el-005"/>
+                                            <outlet property="cardView" destination="viw-el-crd" id="o-el-001"/>
+                                            <outlet property="categoryLabel" destination="lbl-el-cat" id="o-el-004"/>
+                                            <outlet property="dateLabel" destination="lbl-el-dat" id="o-el-006"/>
+                                            <outlet property="iconImageView" destination="img-el-icn" id="o-el-002"/>
+                                            <outlet property="titleLabel" destination="lbl-el-ttl" id="o-el-003"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sag-el-001"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="viw-el-sum" firstAttribute="top" secondItem="sag-el-001" secondAttribute="top" constant="8" id="c-el-005"/>
+                            <constraint firstItem="viw-el-sum" firstAttribute="leading" secondItem="sag-el-001" secondAttribute="leading" constant="16" id="c-el-006"/>
+                            <constraint firstItem="sag-el-001" firstAttribute="trailing" secondItem="viw-el-sum" secondAttribute="trailing" constant="16" id="c-el-007"/>
+                            <constraint firstItem="viw-el-sum" firstAttribute="height" constant="130" id="c-el-008"/>
+                            <constraint firstItem="lbl-el-sec" firstAttribute="top" secondItem="viw-el-sum" secondAttribute="bottom" constant="16" id="c-el-030"/>
+                            <constraint firstItem="lbl-el-sec" firstAttribute="leading" secondItem="sag-el-001" secondAttribute="leading" constant="16" id="c-el-031"/>
+                            <constraint firstItem="tbl-el-001" firstAttribute="top" secondItem="lbl-el-sec" secondAttribute="bottom" constant="8" id="c-el-032"/>
+                            <constraint firstItem="tbl-el-001" firstAttribute="leading" secondItem="viw-el-001" secondAttribute="leading" id="c-el-033"/>
+                            <constraint firstAttribute="trailing" secondItem="tbl-el-001" secondAttribute="trailing" id="c-el-034"/>
+                            <constraint firstItem="sag-el-001" firstAttribute="bottom" secondItem="tbl-el-001" secondAttribute="bottom" id="c-el-035"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Expenses" id="nav-el-001"/>
+                    <connections>
+                        <outlet property="summaryView" destination="viw-el-sum" id="o-el-010"/>
+                        <outlet property="tableView" destination="tbl-el-001" id="o-el-012"/>
+                        <outlet property="totalLabel" destination="lbl-el-tot" id="o-el-011"/>
+                        <segue destination="NavAddCtl" kind="presentation" identifier="toAdd" modalPresentationStyle="fullScreen" id="dAM-PI-GEZ"/>
+                        <segue destination="NavFltCtl" kind="presentation" identifier="toFilter" modalPresentationStyle="fullScreen" id="7gX-Cw-HGi"/>
+                        <segue destination="ExpDetVC" kind="show" identifier="toDetail" id="LPO-5m-YKi"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-el-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="200" y="0.0"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="scn-na-001">
+            <objects>
+                <navigationController storyboardIdentifier="AddExpenseNavController" id="NavAddCtl" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar-na-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="AddExpVC" kind="relationship" relationship="rootViewController" id="seg-na-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-na-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="958" y="-300"/>
+        </scene>
+        <!--Add Expense-->
+        <scene sceneID="scn-ae-001">
+            <objects>
+                <viewController storyboardIdentifier="AddExpenseViewController" id="AddExpVC" customClass="AddExpenseViewController" customModule="Expense_Tracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="viw-ae-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scr-ae-001">
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cnt-ae-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="585.66666666666663"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ae-t1">
+                                                <rect key="frame" x="20" y="24" width="31" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter expense title" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="txt-ae-ttl">
+                                                <rect key="frame" x="20" y="50" width="353" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="c-ae-001"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Amount" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ae-a1">
+                                                <rect key="frame" x="20" y="114" width="55" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Enter amount" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="txt-ae-amt">
+                                                <rect key="frame" x="20" y="140" width="353" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="c-ae-002"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ae-c1">
+                                                <rect key="frame" x="20" y="204" width="65" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-ae-cat">
+                                                <rect key="frame" x="20" y="230" width="353" height="44"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="c-ae-003"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <state key="normal" title="Select category">
+                                                    <color key="titleColor" systemColor="secondaryLabelColor"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="categoryButtonTapped:" destination="AddExpVC" eventType="touchUpInside" id="act-ae-cat"/>
+                                                </connections>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ae-d1">
+                                                <rect key="frame" x="20" y="294" width="33" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                            </label>
+                                            <datePicker contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" datePickerMode="date" translatesAutoresizingMaskIntoConstraints="NO" id="dpk-ae-001">
+                                                <rect key="frame" x="20" y="320" width="353" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="c-ae-004"/>
+                                                </constraints>
+                                            </datePicker>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ae-n1">
+                                                <rect key="frame" x="20" y="384" width="40" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Notes (optional)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="txt-ae-nts">
+                                                <rect key="frame" x="20" y="410" width="353" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="c-ae-007"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="doc.text.below.ecg" translatesAutoresizingMaskIntoConstraints="NO" id="img-ae-ill">
+                                                <rect key="frame" x="146.66666666666666" y="412" width="100" height="100"/>
+                                                <color key="tintColor" systemColor="systemPurpleColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="100" id="c-ae-005"/>
+                                                    <constraint firstAttribute="height" constant="100" id="c-ae-006"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ae-cap">
+                                                <rect key="frame" x="90.333333333333329" y="528" width="212.33333333333337" height="33.666666666666629"/>
+                                                <string key="text">Add your expense details
+and keep track of your spending.</string>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstItem="lbl-ae-t1" firstAttribute="top" secondItem="cnt-ae-001" secondAttribute="top" constant="24" id="c-ae-010"/>
+                                            <constraint firstItem="lbl-ae-t1" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-011"/>
+                                            <constraint firstItem="txt-ae-ttl" firstAttribute="top" secondItem="lbl-ae-t1" secondAttribute="bottom" constant="8" id="c-ae-012"/>
+                                            <constraint firstItem="txt-ae-ttl" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-013"/>
+                                            <constraint firstAttribute="trailing" secondItem="txt-ae-ttl" secondAttribute="trailing" constant="20" id="c-ae-014"/>
+                                            <constraint firstItem="lbl-ae-a1" firstAttribute="top" secondItem="txt-ae-ttl" secondAttribute="bottom" constant="20" id="c-ae-015"/>
+                                            <constraint firstItem="lbl-ae-a1" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-016"/>
+                                            <constraint firstItem="txt-ae-amt" firstAttribute="top" secondItem="lbl-ae-a1" secondAttribute="bottom" constant="8" id="c-ae-017"/>
+                                            <constraint firstItem="txt-ae-amt" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-018"/>
+                                            <constraint firstAttribute="trailing" secondItem="txt-ae-amt" secondAttribute="trailing" constant="20" id="c-ae-019"/>
+                                            <constraint firstItem="lbl-ae-c1" firstAttribute="top" secondItem="txt-ae-amt" secondAttribute="bottom" constant="20" id="c-ae-020"/>
+                                            <constraint firstItem="lbl-ae-c1" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-021"/>
+                                            <constraint firstItem="btn-ae-cat" firstAttribute="top" secondItem="lbl-ae-c1" secondAttribute="bottom" constant="8" id="c-ae-022"/>
+                                            <constraint firstItem="btn-ae-cat" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-023"/>
+                                            <constraint firstAttribute="trailing" secondItem="btn-ae-cat" secondAttribute="trailing" constant="20" id="c-ae-024"/>
+                                            <constraint firstItem="lbl-ae-d1" firstAttribute="top" secondItem="btn-ae-cat" secondAttribute="bottom" constant="20" id="c-ae-025"/>
+                                            <constraint firstItem="lbl-ae-d1" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-026"/>
+                                            <constraint firstItem="dpk-ae-001" firstAttribute="top" secondItem="lbl-ae-d1" secondAttribute="bottom" constant="8" id="c-ae-027"/>
+                                            <constraint firstItem="dpk-ae-001" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-028"/>
+                                            <constraint firstItem="lbl-ae-n1" firstAttribute="top" secondItem="dpk-ae-001" secondAttribute="bottom" constant="20" id="c-ae-034"/>
+                                            <constraint firstItem="lbl-ae-n1" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-035"/>
+                                            <constraint firstItem="txt-ae-nts" firstAttribute="top" secondItem="lbl-ae-n1" secondAttribute="bottom" constant="8" id="c-ae-036"/>
+                                            <constraint firstItem="txt-ae-nts" firstAttribute="leading" secondItem="cnt-ae-001" secondAttribute="leading" constant="20" id="c-ae-037"/>
+                                            <constraint firstAttribute="trailing" secondItem="txt-ae-nts" secondAttribute="trailing" constant="20" id="c-ae-038"/>
+                                            <constraint firstItem="img-ae-ill" firstAttribute="top" secondItem="txt-ae-nts" secondAttribute="bottom" constant="48" id="c-ae-029"/>
+                                            <constraint firstItem="img-ae-ill" firstAttribute="centerX" secondItem="cnt-ae-001" secondAttribute="centerX" id="c-ae-030"/>
+                                            <constraint firstItem="lbl-ae-cap" firstAttribute="top" secondItem="img-ae-ill" secondAttribute="bottom" constant="16" id="c-ae-031"/>
+                                            <constraint firstItem="lbl-ae-cap" firstAttribute="centerX" secondItem="cnt-ae-001" secondAttribute="centerX" id="c-ae-032"/>
+                                            <constraint firstAttribute="bottom" secondItem="lbl-ae-cap" secondAttribute="bottom" constant="24" id="c-ae-033"/>
+                                            <constraint firstItem="dpk-ae-001" firstAttribute="trailing" secondItem="btn-ae-cat" secondAttribute="trailing" id="hVk-Uk-t6a"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="cnt-ae-001" firstAttribute="top" secondItem="scr-ae-001" secondAttribute="top" id="c-ae-040"/>
+                                    <constraint firstItem="cnt-ae-001" firstAttribute="leading" secondItem="scr-ae-001" secondAttribute="leading" id="c-ae-041"/>
+                                    <constraint firstItem="cnt-ae-001" firstAttribute="trailing" secondItem="scr-ae-001" secondAttribute="trailing" id="c-ae-042"/>
+                                    <constraint firstItem="cnt-ae-001" firstAttribute="bottom" secondItem="scr-ae-001" secondAttribute="bottom" id="c-ae-043"/>
+                                    <constraint firstItem="cnt-ae-001" firstAttribute="width" secondItem="scr-ae-001" secondAttribute="width" id="c-ae-044"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sag-ae-001"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="scr-ae-001" firstAttribute="top" secondItem="sag-ae-001" secondAttribute="top" id="c-ae-050"/>
+                            <constraint firstItem="scr-ae-001" firstAttribute="leading" secondItem="sag-ae-001" secondAttribute="leading" id="c-ae-051"/>
+                            <constraint firstItem="sag-ae-001" firstAttribute="trailing" secondItem="scr-ae-001" secondAttribute="trailing" id="c-ae-052"/>
+                            <constraint firstItem="sag-ae-001" firstAttribute="bottom" secondItem="scr-ae-001" secondAttribute="bottom" id="c-ae-053"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Add Expense" id="nav-ae-001">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="bbi-ae-001">
+                            <connections>
+                                <action selector="cancelTapped:" destination="AddExpVC" id="act-ae-001"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Save" style="done" id="bbi-ae-002">
+                            <color key="tintColor" systemColor="systemPurpleColor"/>
+                            <connections>
+                                <action selector="saveTapped:" destination="AddExpVC" id="act-ae-002"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="amountField" destination="txt-ae-amt" id="o-ae-002"/>
+                        <outlet property="categoryButton" destination="btn-ae-cat" id="o-ae-003"/>
+                        <outlet property="datePicker" destination="dpk-ae-001" id="o-ae-004"/>
+                        <outlet property="notesField" destination="txt-ae-nts" id="o-ae-005"/>
+                        <outlet property="titleField" destination="txt-ae-ttl" id="o-ae-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-ae-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1738" y="-300"/>
+        </scene>
+        <!--Expense Detail-->
+        <scene sceneID="scn-ed-001">
+            <objects>
+                <viewController storyboardIdentifier="ExpenseDetailViewController" id="ExpDetVC" customClass="ExpenseDetailViewController" customModule="Expense_Tracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="viw-ed-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scr-ed-001">
+                                <rect key="frame" x="0.0" y="172" width="393" height="612"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cnt-ed-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="573"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="viw-ed-crd">
+                                                <rect key="frame" x="40" y="20" width="313" height="221"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="img-ed-icn">
+                                                        <rect key="frame" x="126.66666666666666" y="20" width="60" height="60"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="60" id="c-ed-001"/>
+                                                            <constraint firstAttribute="height" constant="60" id="c-ed-002"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-ttl">
+                                                        <rect key="frame" x="135.66666666666666" y="92" width="41.666666666666657" height="24"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-cat">
+                                                        <rect key="frame" x="126" y="120" width="61" height="17"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                        <color key="textColor" systemColor="systemOrangeColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$0.00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-amt">
+                                                        <rect key="frame" x="116" y="147" width="81" height="33"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                        <color key="textColor" systemColor="systemPurpleColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-dat">
+                                                        <rect key="frame" x="141.33333333333334" y="184" width="30.333333333333343" height="17"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    </label>
+                                                </subviews>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstItem="img-ed-icn" firstAttribute="centerX" secondItem="viw-ed-crd" secondAttribute="centerX" id="c-ed-003"/>
+                                                    <constraint firstItem="img-ed-icn" firstAttribute="top" secondItem="viw-ed-crd" secondAttribute="top" constant="20" id="c-ed-004"/>
+                                                    <constraint firstItem="lbl-ed-ttl" firstAttribute="centerX" secondItem="viw-ed-crd" secondAttribute="centerX" id="c-ed-005"/>
+                                                    <constraint firstItem="lbl-ed-ttl" firstAttribute="top" secondItem="img-ed-icn" secondAttribute="bottom" constant="12" id="c-ed-006"/>
+                                                    <constraint firstItem="lbl-ed-cat" firstAttribute="centerX" secondItem="viw-ed-crd" secondAttribute="centerX" id="c-ed-007"/>
+                                                    <constraint firstItem="lbl-ed-cat" firstAttribute="top" secondItem="lbl-ed-ttl" secondAttribute="bottom" constant="4" id="c-ed-008"/>
+                                                    <constraint firstItem="lbl-ed-amt" firstAttribute="centerX" secondItem="viw-ed-crd" secondAttribute="centerX" id="c-ed-009"/>
+                                                    <constraint firstItem="lbl-ed-amt" firstAttribute="top" secondItem="lbl-ed-cat" secondAttribute="bottom" constant="10" id="c-ed-010"/>
+                                                    <constraint firstItem="lbl-ed-dat" firstAttribute="centerX" secondItem="viw-ed-crd" secondAttribute="centerX" id="c-ed-011"/>
+                                                    <constraint firstItem="lbl-ed-dat" firstAttribute="top" secondItem="lbl-ed-amt" secondAttribute="bottom" constant="4" id="c-ed-012"/>
+                                                    <constraint firstAttribute="bottom" secondItem="lbl-ed-dat" secondAttribute="bottom" constant="20" id="c-ed-013"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Title" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-k1">
+                                                <rect key="frame" x="20" y="265" width="31" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Value" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-v1">
+                                                <rect key="frame" x="335.33333333333331" y="265" width="37.666666666666686" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep-ed-001">
+                                                <rect key="frame" x="20" y="295" width="353" height="0.66666666666668561"/>
+                                                <color key="backgroundColor" systemColor="separatorColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="0.5" id="c-ed-s01"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Amount" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-k2">
+                                                <rect key="frame" x="20.000000000000004" y="307.66666666666669" width="55.333333333333343" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Value" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-v2">
+                                                <rect key="frame" x="335.33333333333331" y="307.66666666666669" width="37.666666666666686" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep-ed-002">
+                                                <rect key="frame" x="20" y="337.66666666666669" width="353" height="0.33333333333331439"/>
+                                                <color key="backgroundColor" systemColor="separatorColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="0.5" id="c-ed-s02"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Category" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-k3">
+                                                <rect key="frame" x="20" y="350" width="65" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Value" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-v3">
+                                                <rect key="frame" x="335.33333333333331" y="350" width="37.666666666666686" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep-ed-003">
+                                                <rect key="frame" x="20" y="380" width="353" height="0.66666666666668561"/>
+                                                <color key="backgroundColor" systemColor="separatorColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="0.5" id="c-ed-s03"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Date" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-k4">
+                                                <rect key="frame" x="20" y="392.66666666666663" width="33" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Value" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-v4">
+                                                <rect key="frame" x="335.33333333333331" y="392.66666666666663" width="37.666666666666686" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sep-ed-004">
+                                                <rect key="frame" x="20" y="422.66666666666663" width="353" height="0.33333333333331439"/>
+                                                <color key="backgroundColor" systemColor="separatorColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="0.5" id="c-ed-s04"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Notes" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-k5">
+                                                <rect key="frame" x="19.999999999999996" y="435" width="41.666666666666657" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Value" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="lbl-ed-v5">
+                                                <rect key="frame" x="335.33333333333331" y="435" width="37.666666666666686" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btn-ed-del">
+                                                <rect key="frame" x="20" y="493" width="353" height="50"/>
+                                                <color key="backgroundColor" systemColor="systemRedColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="c-ed-bh1"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                <state key="normal" title="Delete Expense">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="deleteTapped:" destination="ExpDetVC" eventType="touchUpInside" id="act-ed-001"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstItem="viw-ed-crd" firstAttribute="top" secondItem="cnt-ed-001" secondAttribute="top" constant="20" id="c-ed-020"/>
+                                            <constraint firstItem="viw-ed-crd" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="40" id="c-ed-021"/>
+                                            <constraint firstAttribute="trailing" secondItem="viw-ed-crd" secondAttribute="trailing" constant="40" id="c-ed-022"/>
+                                            <constraint firstItem="lbl-ed-k1" firstAttribute="top" secondItem="viw-ed-crd" secondAttribute="bottom" constant="24" id="c-ed-023"/>
+                                            <constraint firstItem="lbl-ed-k1" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-024"/>
+                                            <constraint firstItem="lbl-ed-v1" firstAttribute="centerY" secondItem="lbl-ed-k1" secondAttribute="centerY" id="c-ed-025"/>
+                                            <constraint firstAttribute="trailing" secondItem="lbl-ed-v1" secondAttribute="trailing" constant="20" id="c-ed-026"/>
+                                            <constraint firstItem="sep-ed-001" firstAttribute="top" secondItem="lbl-ed-k1" secondAttribute="bottom" constant="12" id="c-ed-027"/>
+                                            <constraint firstItem="sep-ed-001" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-028"/>
+                                            <constraint firstAttribute="trailing" secondItem="sep-ed-001" secondAttribute="trailing" constant="20" id="c-ed-029"/>
+                                            <constraint firstItem="lbl-ed-k2" firstAttribute="top" secondItem="sep-ed-001" secondAttribute="bottom" constant="12" id="c-ed-030"/>
+                                            <constraint firstItem="lbl-ed-k2" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-031"/>
+                                            <constraint firstItem="lbl-ed-v2" firstAttribute="centerY" secondItem="lbl-ed-k2" secondAttribute="centerY" id="c-ed-032"/>
+                                            <constraint firstAttribute="trailing" secondItem="lbl-ed-v2" secondAttribute="trailing" constant="20" id="c-ed-033"/>
+                                            <constraint firstItem="sep-ed-002" firstAttribute="top" secondItem="lbl-ed-k2" secondAttribute="bottom" constant="12" id="c-ed-034"/>
+                                            <constraint firstItem="sep-ed-002" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-035"/>
+                                            <constraint firstAttribute="trailing" secondItem="sep-ed-002" secondAttribute="trailing" constant="20" id="c-ed-036"/>
+                                            <constraint firstItem="lbl-ed-k3" firstAttribute="top" secondItem="sep-ed-002" secondAttribute="bottom" constant="12" id="c-ed-037"/>
+                                            <constraint firstItem="lbl-ed-k3" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-038"/>
+                                            <constraint firstItem="lbl-ed-v3" firstAttribute="centerY" secondItem="lbl-ed-k3" secondAttribute="centerY" id="c-ed-039"/>
+                                            <constraint firstAttribute="trailing" secondItem="lbl-ed-v3" secondAttribute="trailing" constant="20" id="c-ed-040"/>
+                                            <constraint firstItem="sep-ed-003" firstAttribute="top" secondItem="lbl-ed-k3" secondAttribute="bottom" constant="12" id="c-ed-041"/>
+                                            <constraint firstItem="sep-ed-003" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-042"/>
+                                            <constraint firstAttribute="trailing" secondItem="sep-ed-003" secondAttribute="trailing" constant="20" id="c-ed-043"/>
+                                            <constraint firstItem="lbl-ed-k4" firstAttribute="top" secondItem="sep-ed-003" secondAttribute="bottom" constant="12" id="c-ed-044"/>
+                                            <constraint firstItem="lbl-ed-k4" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-045"/>
+                                            <constraint firstItem="lbl-ed-v4" firstAttribute="centerY" secondItem="lbl-ed-k4" secondAttribute="centerY" id="c-ed-046"/>
+                                            <constraint firstAttribute="trailing" secondItem="lbl-ed-v4" secondAttribute="trailing" constant="20" id="c-ed-047"/>
+                                            <constraint firstItem="sep-ed-004" firstAttribute="top" secondItem="lbl-ed-k4" secondAttribute="bottom" constant="12" id="c-ed-048"/>
+                                            <constraint firstItem="sep-ed-004" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-049"/>
+                                            <constraint firstAttribute="trailing" secondItem="sep-ed-004" secondAttribute="trailing" constant="20" id="c-ed-050"/>
+                                            <constraint firstItem="lbl-ed-k5" firstAttribute="top" secondItem="sep-ed-004" secondAttribute="bottom" constant="12" id="c-ed-051"/>
+                                            <constraint firstItem="lbl-ed-k5" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-052"/>
+                                            <constraint firstItem="lbl-ed-v5" firstAttribute="centerY" secondItem="lbl-ed-k5" secondAttribute="centerY" id="c-ed-053"/>
+                                            <constraint firstAttribute="trailing" secondItem="lbl-ed-v5" secondAttribute="trailing" constant="20" id="c-ed-054"/>
+                                            <constraint firstItem="btn-ed-del" firstAttribute="top" secondItem="lbl-ed-k5" secondAttribute="bottom" constant="40" id="c-ed-055"/>
+                                            <constraint firstItem="btn-ed-del" firstAttribute="leading" secondItem="cnt-ed-001" secondAttribute="leading" constant="20" id="c-ed-056"/>
+                                            <constraint firstAttribute="trailing" secondItem="btn-ed-del" secondAttribute="trailing" constant="20" id="c-ed-057"/>
+                                            <constraint firstAttribute="bottom" secondItem="btn-ed-del" secondAttribute="bottom" constant="30" id="c-ed-058"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="cnt-ed-001" firstAttribute="top" secondItem="scr-ed-001" secondAttribute="top" id="c-ed-060"/>
+                                    <constraint firstItem="cnt-ed-001" firstAttribute="leading" secondItem="scr-ed-001" secondAttribute="leading" id="c-ed-061"/>
+                                    <constraint firstItem="cnt-ed-001" firstAttribute="trailing" secondItem="scr-ed-001" secondAttribute="trailing" id="c-ed-062"/>
+                                    <constraint firstItem="cnt-ed-001" firstAttribute="bottom" secondItem="scr-ed-001" secondAttribute="bottom" id="c-ed-063"/>
+                                    <constraint firstItem="cnt-ed-001" firstAttribute="width" secondItem="scr-ed-001" secondAttribute="width" id="c-ed-064"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sag-ed-001"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="scr-ed-001" firstAttribute="top" secondItem="sag-ed-001" secondAttribute="top" id="c-ed-070"/>
+                            <constraint firstItem="scr-ed-001" firstAttribute="leading" secondItem="sag-ed-001" secondAttribute="leading" id="c-ed-071"/>
+                            <constraint firstItem="sag-ed-001" firstAttribute="trailing" secondItem="scr-ed-001" secondAttribute="trailing" id="c-ed-072"/>
+                            <constraint firstItem="sag-ed-001" firstAttribute="bottom" secondItem="scr-ed-001" secondAttribute="bottom" id="c-ed-073"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Expense Detail" id="nav-ed-001">
+                        <barButtonItem key="rightBarButtonItem" title="Edit" style="plain" id="bbi-ed-001">
+                            <connections>
+                                <action selector="editTapped:" destination="ExpDetVC" id="act-ed-002"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="amountLabel" destination="lbl-ed-amt" id="o-ed-005"/>
+                        <outlet property="cardView" destination="viw-ed-crd" id="o-ed-001"/>
+                        <outlet property="categoryLabel" destination="lbl-ed-cat" id="o-ed-004"/>
+                        <outlet property="dateLabel" destination="lbl-ed-dat" id="o-ed-006"/>
+                        <outlet property="deleteButton" destination="btn-ed-del" id="o-ed-012"/>
+                        <outlet property="detailAmountValue" destination="lbl-ed-v2" id="o-ed-008"/>
+                        <outlet property="detailCategoryValue" destination="lbl-ed-v3" id="o-ed-009"/>
+                        <outlet property="detailDateValue" destination="lbl-ed-v4" id="o-ed-010"/>
+                        <outlet property="detailNotesValue" destination="lbl-ed-v5" id="o-ed-011"/>
+                        <outlet property="detailTitleValue" destination="lbl-ed-v1" id="o-ed-007"/>
+                        <outlet property="iconImageView" destination="img-ed-icn" id="o-ed-002"/>
+                        <outlet property="titleLabel" destination="lbl-ed-ttl" id="o-ed-003"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-ed-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="326" y="703"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="scn-nf-001">
+            <objects>
+                <navigationController storyboardIdentifier="FilterNavController" id="NavFltCtl" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar-nf-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="FilterVC" kind="relationship" relationship="rootViewController" id="seg-nf-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-nf-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1361" y="600"/>
+        </scene>
+        <!--Filter-->
+        <scene sceneID="scn-fl-001">
+            <objects>
+                <viewController storyboardIdentifier="FilterViewController" id="FilterVC" customClass="FilterViewController" customModule="Expense_Tracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="viw-fl-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-fl-001">
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FilterCell" id="cel-fl-001">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" id="cvw-fl-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="sag-fl-001"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tbl-fl-001" firstAttribute="top" secondItem="sag-fl-001" secondAttribute="top" id="c-fl-001"/>
+                            <constraint firstItem="tbl-fl-001" firstAttribute="leading" secondItem="viw-fl-001" secondAttribute="leading" id="c-fl-002"/>
+                            <constraint firstAttribute="trailing" secondItem="tbl-fl-001" secondAttribute="trailing" id="c-fl-003"/>
+                            <constraint firstItem="sag-fl-001" firstAttribute="bottom" secondItem="tbl-fl-001" secondAttribute="bottom" id="c-fl-004"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Filter" id="nav-fl-001">
+                        <barButtonItem key="rightBarButtonItem" title="Done" style="done" id="bbi-fl-001">
+                            <connections>
+                                <action selector="doneTapped:" destination="FilterVC" id="act-fl-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="tableView" destination="tbl-fl-001" id="o-fl-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fr-fl-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2199" y="600"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="doc.text.below.ecg" width="128" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="separatorColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.12" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.55294117647058827" blue="0.15686274509803921" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemPurpleColor">
+            <color red="0.79607843137254897" green="0.18823529411764706" blue="0.8784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.2196078431372549" blue="0.23529411764705882" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

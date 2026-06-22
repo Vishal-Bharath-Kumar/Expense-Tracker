@@ -1,0 +1,15 @@
+{
+  "originHash" : "1e783ec27a85d4b7872852b802d3b61c781b7799e1dffc8ed9a1421d44a919c8",
+  "pins" : [
+    {
+      "identity" : "couchbase-lite-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/couchbase/couchbase-lite-swift.git",
+      "state" : {
+        "revision" : "e18bb651b026f1016b3a4b1636609e8bcb444189",
+        "version" : "4.0.4"
+      }
+    }
+  ],
+  "version" : 3
+}
